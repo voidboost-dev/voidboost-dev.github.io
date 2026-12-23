@@ -11,6 +11,7 @@
     --on-accent: #ffffff;
     --shadow: 0 1px 2px rgb(0 0 0 / 4%), 0 8px 24px rgb(0 0 0 / 5%);
     --radius: 18px;
+    --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23625f57' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E");
 }
 @media (prefers-color-scheme: dark) {
     :root {
@@ -24,6 +25,7 @@
         --accent-soft: #22312a;
         --on-accent: #10231a;
         --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 25%);
+        --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23a5a299' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E");
     }
 }
 
@@ -54,8 +56,6 @@ body {
     padding: 20px 16px 48px;
 }
 
-/* ---------- Header ---------- */
-
 header.top {
     display: flex;
     align-items: center;
@@ -83,10 +83,13 @@ header.top {
 
 select.langs {
     min-height: 40px;
-    padding: 6px 12px;
+    padding: 6px 38px 6px 16px;
     border: 1px solid var(--line);
     border-radius: 999px;
-    background: var(--surface);
+    -webkit-appearance: none;
+    appearance: none;
+    field-sizing: content;
+    background: var(--surface) var(--chevron) no-repeat right 16px center / 12px;
     color: var(--text);
     font: inherit;
     font-size: 14px;
@@ -97,7 +100,6 @@ select.langs:hover {
     border-color: var(--accent);
 }
 
-/* Without JS every language stays visible and the switcher is useless */
 html:not(.js) select.langs {
     display: none;
 }
@@ -107,8 +109,6 @@ html.js [data-lang]:not(.active) {
 html:not(.js) [data-lang] + [data-lang] {
     margin-top: 48px;
 }
-
-/* ---------- Typography ---------- */
 
 h1 {
     font-size: clamp(28px, 6vw, 38px);
@@ -169,8 +169,6 @@ code {
     margin-bottom: 24px;
 }
 
-/* ---------- Landing ---------- */
-
 .hero {
     text-align: center;
     padding: 24px 0 8px;
@@ -224,8 +222,6 @@ code {
     font-size: 15px;
 }
 
-/* ---------- Link pills ---------- */
-
 .links {
     display: flex;
     flex-wrap: wrap;
@@ -251,8 +247,6 @@ code {
     border-color: var(--accent);
     background: var(--accent-soft);
 }
-
-/* ---------- Documents ---------- */
 
 .doc {
     background: var(--surface);

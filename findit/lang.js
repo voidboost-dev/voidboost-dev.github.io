@@ -37,7 +37,6 @@
                 el.textContent = title.split(' — ').pop();
             });
         }
-        // Keep the chosen language when moving between pages of the site
         document.querySelectorAll('a[data-keep-lang]').forEach(function (a) {
             a.hash = lang;
         });
