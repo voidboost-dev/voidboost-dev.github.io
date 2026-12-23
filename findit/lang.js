@@ -1,5 +1,5 @@
 (function () {
-    var supported = ['en', 'uk', 'ru'];
+    var supported = ['en', 'uk', 'ru', 'de', 'pl', 'es', 'pt', 'fr', 'it', 'tr'];
     var root = document.documentElement;
     root.classList.add('js');
 
@@ -27,11 +27,16 @@
             el.classList.toggle('active', on);
             if (on && !active) active = el;
         });
-        document.querySelectorAll('nav.langs button').forEach(function (b) {
-            b.setAttribute('aria-pressed', String(b.value === lang));
+        document.querySelectorAll('select.langs').forEach(function (s) {
+            s.value = lang;
         });
-        if (active && active.hasAttribute('data-title'))
-            document.title = active.getAttribute('data-title');
+        if (active && active.hasAttribute('data-title')) {
+            var title = active.getAttribute('data-title');
+            document.title = title;
+            document.querySelectorAll('[data-app-name]').forEach(function (el) {
+                el.textContent = title.split(' — ').pop();
+            });
+        }
         // Keep the chosen language when moving between pages of the site
         document.querySelectorAll('a[data-keep-lang]').forEach(function (a) {
             a.hash = lang;
@@ -39,10 +44,10 @@
     }
 
     document.addEventListener('DOMContentLoaded', function () {
-        document.querySelectorAll('nav.langs button').forEach(function (b) {
-            b.addEventListener('click', function () {
-                history.replaceState(null, '', '#' + b.value);
-                show(b.value);
+        document.querySelectorAll('select.langs').forEach(function (s) {
+            s.addEventListener('change', function () {
+                history.replaceState(null, '', '#' + s.value);
+                show(s.value);
             });
         });
         window.addEventListener('hashchange', function () {

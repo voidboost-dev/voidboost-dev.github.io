@@ -81,39 +81,24 @@ header.top {
     border-radius: 10px;
 }
 
-nav.langs {
-    display: flex;
-    padding: 3px;
+select.langs {
+    min-height: 40px;
+    padding: 6px 12px;
     border: 1px solid var(--line);
     border-radius: 999px;
     background: var(--surface);
-}
-nav.langs button {
-    font: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-    min-width: 40px;
-    padding: 5px 10px;
-    border: 0;
-    border-radius: 999px;
-    background: transparent;
-    color: var(--muted);
-    cursor: pointer;
-    transition:
-        background 0.15s,
-        color 0.15s;
-}
-nav.langs button:hover {
     color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
 }
-nav.langs button[aria-pressed='true'] {
-    background: var(--accent);
-    color: var(--on-accent);
+select.langs:hover {
+    border-color: var(--accent);
 }
 
 /* Without JS every language stays visible and the switcher is useless */
-html:not(.js) nav.langs {
+html:not(.js) select.langs {
     display: none;
 }
 html.js [data-lang]:not(.active) {
